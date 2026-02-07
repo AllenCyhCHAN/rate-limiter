@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rate-limiter
+
+rate-limiter:
+  default-algorithm: token-bucket
+  limits:
+    public:
+      algorithm: token-bucket
+      capacity: 10
+      refill-rate: 10
+      refill-period: 60s
+    premium:
+      algorithm: sliding-window
+      max-requests: 100
+      window-size: 60s
+    admin:
+      algorithm: fixed-window
+      max-requests: 1000
+      window-size: 60s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    com.ratelimiter: INFO
+    root: INFO
